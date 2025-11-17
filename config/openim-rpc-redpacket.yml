@@ -1,0 +1,17 @@
+# Red Packet Service Configuration
+
+# RPC Port
+rpcPort: [ 10900 ]
+
+# Prometheus Port
+prometheusPort: [ 20900 ]
+
+# Register Name
+rpcRegisterName:
+  redPacket: redPacket
+
+# Enable concurrency limiter
+enableConcurrencyLimiter: true
+
+# Concurrency settings
+concurrencyLimit: 1000
