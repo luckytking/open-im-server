@@ -15,37 +15,12 @@
 package main
 
 import (
-	"context"
-	"fmt"
-
-	"github.com/openimsdk/open-im-server/v3/internal/rpc/redpacket"
 	"github.com/openimsdk/open-im-server/v3/pkg/common/cmd"
-	"github.com/openimsdk/open-im-server/v3/pkg/common/config"
-	"github.com/openimsdk/open-im-server/v3/version"
+	"github.com/openimsdk/tools/system/program"
 )
 
 func main() {
-	rpcCmd := cmd.NewRpcCmd(cmd.WithRpcCmdFunc(redpacket.Start), cmd.WithRpcCmdName("openim-rpc-redpacket"))
-	rpcCmd.AddPortFlag()
-	rpcCmd.AddPrometheusPortFlag()
-	if err := rpcCmd.Exec(); err != nil {
-		panic(err.Error())
+	if err := cmd.NewRedPacketRpcCmd().Exec(); err != nil {
+		program.ExitWithError(err)
 	}
-	fmt.Println("Red Packet RPC server version: ", version.Version)
-}
-
-func Start(ctx context.Context, config *config.GlobalConfig, port int, prometheusPort int) error {
-	redPacketConfig := &redpacket.Config{
-		RpcConfig:          config.RedPacketConfig,
-		RedisConfig:        config.RedisConfig,
-		MongodbConfig:      config.MongodbConfig,
-		NotificationConfig: config.NotificationConfig,
-		Share:              config.Share,
-		WebhooksConfig:     config.WebhooksConfig,
-		LocalCacheConfig:   config.LocalCacheConfig,
-		Discovery:          config.Discovery,
-	}
-	
-	return cmd.StartRpc(ctx, &config.Discovery, prometheusPort, redPacketConfig.RpcConfig.RpcRegisterName.RedPacket,
-		port, redPacketConfig, redpacket.Start)
 }

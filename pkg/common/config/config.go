@@ -353,6 +353,16 @@ type User struct {
 	Prometheus Prometheus `mapstructure:"prometheus"`
 }
 
+type RedPacket struct {
+	RPC struct {
+		RegisterIP   string `mapstructure:"registerIP"`
+		ListenIP     string `mapstructure:"listenIP"`
+		AutoSetPorts bool   `mapstructure:"autoSetPorts"`
+		Ports        []int  `mapstructure:"ports"`
+	} `mapstructure:"rpc"`
+	Prometheus Prometheus `mapstructure:"prometheus"`
+}
+
 type Redis struct {
 	Address     []string `mapstructure:"address"`
 	Username    string   `mapstructure:"username"`
@@ -401,6 +411,7 @@ type RpcRegisterName struct {
 	Auth           string `mapstructure:"auth"`
 	Conversation   string `mapstructure:"conversation"`
 	Third          string `mapstructure:"third"`
+	RedPacket      string `mapstructure:"redPacket"`
 }
 
 func (r *RpcRegisterName) GetServiceNames() []string {
@@ -414,6 +425,7 @@ func (r *RpcRegisterName) GetServiceNames() []string {
 		r.Auth,
 		r.Conversation,
 		r.Third,
+		r.RedPacket,
 	}
 }
 

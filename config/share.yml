@@ -9,6 +9,7 @@ rpcRegisterName:
   auth: auth
   conversation: conversation
   third: third
+  redPacket: redPacket
 
 imAdminUserID: [ imAdmin ]
 
